@@ -258,7 +258,6 @@ noscript table{width:100%;border-collapse:collapse;font-size:.9rem}noscript td,n
 <p>قورنت ثماني قوائم للأسهم الشرعية، واعتُبر السهم متوافقًا إذا ورد في ٣ قوائم على الأقل. استُبعدت أسهم البنوك وشركات التمويل بالكامل، وكذلك أي سهم تتجاوز نسبة تطهيره ٥٪.</p>
 <p>قاعدة نسبة التطهير: إذا كانت نسبة «مصفاة» أقل من ٥٪ تُعتمد ٥٪ احتياطًا، وإذا بلغت ٥٪ أو أكثر تُعتمد كما وردت، وإذا لم تتوفر نسبة للسهم تُعتمد ٥٪.</p>
 <p>أُعدت القائمة بواسطة متطوعين ضمن جروب الأسهم الشرعية – م. محمد رمضان، والمصدر: <a href="https://t.me/compliance_stocks" target="_blank" rel="noopener">t.me/compliance_stocks</a>.</p>
-<p>البيانات متاحة للأدوات والوكلاء الآليين: <a href="data.json">data.json</a> · <a href="llms.txt">llms.txt</a></p>
 <p>هذه الصفحة للاطلاع فقط وليست نصيحة استثمارية أو فتوى. يُرجع في الحكم الشرعي وقرار الشراء إلى أهل العلم والمختصين.</p>
 </div></footer>
 
@@ -318,7 +317,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCalc()});
 // عدّاد الزوار: ضع كود GoatCounter هنا (مثال: 'halal-stocks') أو اتركه فارغًا لإخفائه
 const GC='halal-stocks';
 if(GC){const g=document.createElement('script');g.async=true;g.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;g.src='https://gc.zgo.at/count.js';document.head.appendChild(g);
-fetch(`https://${GC}.goatcounter.com/counter/TOTAL.json`).then(r=>r.json()).then(j=>{const n=parseInt(String(j.count_unique||j.count).replace(/\D/g,''),10);if(n>=0){$('s4').textContent=ar(n);$('vis').hidden=false}}).catch(()=>{})}
+Promise.all(['TOTAL',location.pathname].map(p=>fetch(`https://${GC}.goatcounter.com/counter/${p==='TOTAL'?p:encodeURIComponent(p)}.json`).then(r=>r.json()).then(j=>parseInt(String(j.count).replace(/\D/g,''),10)||0).catch(()=>-1))).then(a=>{const n=Math.max(...a);if(n>=0){$('s4').textContent=ar(n);$('vis').hidden=false}})}
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
 D=j.stocks.map(d=>({...d,cnt:[...d.f].filter(x=>x==='1').length}));
 const secs=[...new Set(D.map(d=>d.s))].sort((a,b)=>a.localeCompare(b,'ar'));
