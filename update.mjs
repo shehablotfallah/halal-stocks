@@ -84,8 +84,46 @@ for (const a of ov.add || []) {
 
 if (list.length < 30) throw new Error(`Only ${list.length} stocks parsed; refusing to overwrite data.json`);
 
+const META = {
+  source: 'جروب الأسهم الشرعية – م. محمد رمضان (https://t.me/compliance_stocks)',
+  note: 'قائمة مجمّعة من 8 قوائم شرعية. للاطلاع فقط وليست فتوى أو نصيحة استثمارية.',
+  fields: {
+    c: 'رمز السهم', n: 'اسم الشركة', s: 'القطاع',
+    f: '8 خانات 0/1 بترتيب: مصفاة، أسطول، قائمة بلا اسم، فيصل، ميراج، كاشف، ثاندر، شريعة 33',
+    k: 'نسبة التطهير % حسب كاشف (null = غير متوفرة)',
+    m: 'نسبة التطهير % حسب مصفاة (null = غير متوفرة)',
+    note: 'ملاحظة من المصدر',
+  },
+};
+
+// جدول ثابت داخل <noscript> ليراه الزواحف والوكلاء الذين لا ينفذون JavaScript
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const pc = v => (v == null ? '—' : v + '%');
+const staticBlock = l => `<!--STATIC_START-->
+<noscript>
+<h2>قائمة الأسهم المتوافقة مع الشريعة (${l.length} سهم)</h2>
+<table>
+<thead><tr><th>الرمز</th><th>الشركة</th><th>القطاع</th><th>عدد القوائم من 8</th><th>تطهير كاشف</th><th>تطهير مصفاة</th></tr></thead>
+<tbody>
+${l.map(s => `<tr><td>${esc(s.c)}</td><td>${esc(s.n)}</td><td>${esc(s.s)}</td><td>${[...s.f].filter(x => x === '1').length}</td><td>${pc(s.k)}</td><td>${pc(s.m)}</td></tr>`).join('\n')}
+</tbody>
+</table>
+</noscript>
+<!--STATIC_END-->`;
+
 let old = null;
 try { old = JSON.parse(fs.readFileSync('data.json', 'utf8')); } catch {}
-if (old && JSON.stringify(old.stocks) === JSON.stringify(list)) { console.log('No changes'); process.exit(0); }
-fs.writeFileSync('data.json', JSON.stringify({ updated: new Date().toISOString(), stocks: list }, null, 1));
-console.log(`Updated: ${list.length} stocks`);
+const changed = !old || !old.source || JSON.stringify(old.stocks) !== JSON.stringify(list);
+const updated = changed ? new Date().toISOString() : old.updated;
+if (changed) fs.writeFileSync('data.json', JSON.stringify({ updated, ...META, stocks: list }, null, 1));
+
+const sync = (file, fn) => {
+  if (!fs.existsSync(file)) return;
+  const a = fs.readFileSync(file, 'utf8'), b = fn(a);
+  if (a !== b) fs.writeFileSync(file, b);
+};
+sync('index.html', h => h
+  .replace(/<!--STATIC_START-->[\s\S]*?<!--STATIC_END-->/, () => staticBlock(list))
+  .replace(/"dateModified":\s*"[^"]*"/, `"dateModified":"${updated}"`));
+sync('sitemap.xml', x => x.replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${updated.slice(0, 10)}</lastmod>`));
+console.log(changed ? `Updated: ${list.length} stocks` : 'No data changes');
