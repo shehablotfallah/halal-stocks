@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الأسهم الشرعية المصرية</title>
+<meta name="description" content="دليل بحث للأسهم المتوافقة مع الشريعة في البورصة المصرية: بحث بالرمز أو الاسم أو القطاع، ونسب التطهير، وعدد القوائم الموافقة.">
+<meta property="og:title" content="الأسهم الشرعية المصرية">
+<meta property="og:description" content="ابحث في الأسهم المتوافقة مع الشريعة في البورصة المصرية مع نسب التطهير.">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F4EDDC;--paper:#FBF7EC;--ink:#1E2B26;--muted:#6B6A5A;--hero:#0E4A3B;--acc:#0E4A3B;--gold:#B08A2E;--line:#DCD0B0;--chip:#EBE2C8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1713;--paper:#12221C;--ink:#EDE6D2;--muted:#9FA392;--hero:#0A3328;--acc:#6CC2A5;--gold:#D4AF5A;--line:#27403A;--chip:#1B3029;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1713;--paper:#12221C;--ink:#EDE6D2;--muted:#9FA392;--hero:#0A3328;--acc:#6CC2A5;--gold:#D4AF5A;--line:#27403A;--chip:#1B3029;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.7}
+.hero{background:var(--hero) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cg fill='none' stroke='%23D4AF5A' stroke-opacity='.22'%3E%3Crect x='15' y='15' width='30' height='30'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3C/g%3E%3C/svg%3E");color:#F4EDDC;text-align:center;padding:44px 20px 56px;border-bottom:4px double var(--gold)}
+.bsm{font-family:Amiri,"Traditional Arabic",serif;color:#D9B968;font-size:1.25rem;margin:0 0 14px}
+.verse{font-family:Amiri,"Traditional Arabic",serif;font-size:clamp(1.6rem,4.6vw,2.5rem);line-height:2;margin:0 auto;max-width:760px;font-weight:700}
+.ref{color:#D9B968;font-size:.95rem;margin:2px 0 22px}
+h1{font-family:Amiri,serif;font-size:1.15rem;font-weight:400;margin:0;opacity:.9;letter-spacing:.02em}
+.stats{display:flex;justify-content:center;gap:28px;margin-top:16px;flex-wrap:wrap}
+.stats b{display:block;font-family:Amiri,serif;font-size:1.9rem;color:#D9B968;line-height:1.2}
+.stats span{font-size:.85rem;opacity:.85}
+.upd{margin:14px 0 0;font-size:.85rem;opacity:.85}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px}
+.bar>div{max-width:1000px;margin:auto}
+.sr{display:flex;gap:10px;flex-wrap:wrap}
+input,select{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
+input[type=search]{flex:1 1 260px}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.chips small{color:var(--muted)}
+.chip{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:5px 14px;border-radius:99px;cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--acc);color:var(--paper);border-color:var(--acc)}
+main{max-width:1000px;margin:0 auto;padding:18px 16px 40px}
+.cnt{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.row{background:var(--paper);border:1px solid var(--line);border-inline-start:4px solid var(--gold);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:box-shadow .15s}
+.row:hover{box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.hd{display:grid;grid-template-columns:92px 1fr 170px 150px;gap:14px;align-items:center;padding:14px 16px}
+.sym{font-family:"IBM Plex Sans Arabic",monospace;font-weight:600;letter-spacing:.08em;color:var(--acc);direction:ltr;text-align:center;border:1px solid var(--acc);border-radius:6px;padding:3px 0;font-size:.95rem}
+.nm{font-weight:600;line-height:1.5}
+.sc{color:var(--muted);font-size:.85rem}
+.seg{display:flex;gap:3px;direction:ltr;margin-bottom:4px}
+.seg i{flex:1;height:7px;border-radius:2px;background:var(--line)}
+.seg i.on{background:var(--gold)}
+.sg small{color:var(--muted);font-size:.8rem}
+.pc{font-size:.85rem;color:var(--muted)}
+.pc b{color:var(--ink);font-weight:500}
+.dt{display:none;border-top:1px dashed var(--line);padding:14px 16px 16px}
+.row.open .dt{display:block}
+.ls{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.ls span{font-size:.85rem;padding:2px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted);text-decoration:line-through;opacity:.6}
+.ls span.y{background:var(--acc);color:var(--paper);border-color:var(--acc);text-decoration:none;opacity:1}
+.calc{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.9rem}
+.calc input{width:150px;min-height:38px;padding:6px 12px}
+.calc output{font-weight:600;color:var(--acc)}
+.nt{background:var(--chip);border-radius:8px;padding:8px 12px;font-size:.88rem;margin-top:12px}
+.empty{text-align:center;padding:50px 0;color:var(--muted);font-family:Amiri,serif;font-size:1.3rem}
+footer{background:var(--hero);color:#E9E0C8;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px));border-top:4px double var(--gold);font-size:.88rem}
+footer>div{max-width:1000px;margin:auto}
+footer h2{font-family:Amiri,serif;color:#D9B968;font-size:1.2rem;margin:0 0 6px}
+footer a{color:#D9B968}
+footer p{margin:0 0 14px}
+@media(max-width:720px){
+.hd{grid-template-columns:76px 1fr;gap:8px 12px}
+.sg,.pc{grid-column:1/-1}
+.pc{display:flex;gap:16px}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<p class="bsm">بسم الله الرحمن الرحيم</p>
+<p class="verse">﴿ وَأَحَلَّ اللَّهُ الْبَيْعَ وَحَرَّمَ الرِّبَا ﴾</p>
+<p class="ref">سورة البقرة · الآية ٢٧٥</p>
+<h1>دليل الأسهم الشرعية في البورصة المصرية</h1>
+<div class="stats">
+<div><b id="s1">٠</b><span>سهم متوافق</span></div>
+<div><b id="s2">٠</b><span>قطاع</span></div>
+<div><b id="s3">٨</b><span>قوائم شرعية تمت المقارنة بينها</span></div>
+</div>
+<p class="upd" id="upd"></p>
+</header>
+
+<div class="bar"><div>
+<div class="sr">
+<input type="search" id="q" placeholder="ابحث بالرمز أو اسم الشركة أو القطاع…" aria-label="بحث">
+<select id="sec" aria-label="القطاع"></select>
+<select id="so" aria-label="الترتيب">
+<option value="cnt">الأعلى توافقًا</option>
+<option value="m">الأقل تطهيرًا (مصفاة)</option>
+<option value="c">الرمز أبجديًا</option>
+</select>
+</div>
+<div class="chips" id="chips"><small>الحد الأدنى للقوائم:</small></div>
+</div></div>
+
+<main>
+<p class="cnt" id="cnt"></p>
+<div id="list"></div>
+</main>
+
+<footer><div>
+<h2>منهجية القائمة</h2>
+<p>قورنت ثماني قوائم للأسهم الشرعية، واعتُبر السهم متوافقًا إذا ورد في ٣ قوائم على الأقل. استُبعدت أسهم البنوك وشركات التمويل بالكامل، وكذلك أي سهم تتجاوز نسبة تطهيره ٥٪.</p>
+<p>قاعدة نسبة التطهير: إذا كانت نسبة «مصفاة» أقل من ٥٪ تُعتمد ٥٪ احتياطًا، وإذا بلغت ٥٪ أو أكثر تُعتمد كما وردت، وإذا لم تتوفر نسبة للسهم تُعتمد ٥٪.</p>
+<p>أُعدت القائمة بواسطة متطوعين ضمن جروب الأسهم الشرعية – م. محمد رمضان، والمصدر: <a href="https://t.me/compliance_stocks" target="_blank" rel="noopener">t.me/compliance_stocks</a>.</p>
+<p>هذه الصفحة للاطلاع فقط وليست نصيحة استثمارية أو فتوى. يُرجع في الحكم الشرعي وقرار الشراء إلى أهل العلم والمختصين.</p>
+</div></footer>
+
+<script>
+const LN=['مصفاة','أسطول','قائمة أخرى','فيصل','ميراج','كاشف','ثاندر','شريعة 33'];
+let D=[];
+const nr=s=>s.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+const ar=(n,d=0)=>n.toLocaleString('ar-EG',{minimumFractionDigits:d,maximumFractionDigits:d});
+const pc=v=>v==null?'غير متوفر':ar(v,2)+'٪';
+const ad=d=>d.m==null?5:Math.max(5,d.m);
+const $=id=>document.getElementById(id);
+let min=3;
+const chips=$('chips');
+[3,5,7,8].forEach(n=>{const b=document.createElement('button');b.className='chip';b.dataset.n=n;b.textContent=(n===8?'٨ قوائم':ar(n)+' فأكثر');b.setAttribute('aria-pressed',n===min);b.onclick=()=>{min=min===n?3:n;chips.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===min));render()};chips.appendChild(b)});
+function render(){
+const q=nr($('q').value.trim()),sec=$('sec').value,so=$('so').value;
+let r=D.filter(d=>d.cnt>=min&&(!sec||d.s===sec)&&(!q||nr(d.c+' '+d.n+' '+d.s).includes(q)));
+r.sort((a,b)=>so==='c'?a.c.localeCompare(b.c):so==='m'?((a.m??99)-(b.m??99)||b.cnt-a.cnt):(b.cnt-a.cnt||a.c.localeCompare(b.c)));
+$('cnt').textContent=`عرض ${ar(r.length)} من ${ar(D.length)} سهمًا`;
+$('list').innerHTML=r.length?r.map(d=>`<article class="row" data-c="${d.c}"><div class="hd"><div class="sym">${d.c}</div><div><div class="nm">${d.n}</div><div class="sc">${d.s}</div></div><div class="sg"><div class="seg">${[...Array(8)].map((_,i)=>`<i class="${i<d.cnt?'on':''}"></i>`).join('')}</div><small>متوافق مع ${ar(d.cnt)} من ٨ قوائم</small></div><div class="pc">تطهير كاشف <b>${pc(d.k)}</b><br>تطهير مصفاة <b>${pc(d.m)}</b></div></div><div class="dt"><div class="ls">${LN.map((n,i)=>`<span class="${d.f[i]==='1'?'y':''}">${n}</span>`).join('')}</div><label class="calc">قيمة التوزيعات التي استلمتها (ج.م):<input type="number" inputmode="decimal" min="0" placeholder="١٠٠٠" data-r="${ad(d)}"><span>التطهير بنسبة ${ar(ad(d),2)}٪ ≈ <output>٠</output> ج.م</span></label>${d.note?`<div class="nt">${d.note}</div>`:''}</div></article>`).join(''):'<div class="empty">لا توجد نتائج مطابقة</div>';
+}
+$('list').addEventListener('click',e=>{if(e.target.closest('.calc'))return;const r=e.target.closest('.row');if(r)r.classList.toggle('open')});
+$('list').addEventListener('input',e=>{const i=e.target;if(i.dataset.r){i.closest('.calc').querySelector('output').textContent=ar((parseFloat(i.value)||0)*i.dataset.r/100,2)}});
+['q','sec','so'].forEach(id=>$(id).addEventListener('input',render));
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
+D=j.stocks.map(d=>({...d,cnt:[...d.f].filter(x=>x==='1').length}));
+const secs=[...new Set(D.map(d=>d.s))].sort((a,b)=>a.localeCompare(b,'ar'));
+$('sec').innerHTML='<option value="">كل القطاعات</option>'+secs.map(s=>`<option>${s}</option>`).join('');
+$('s1').textContent=ar(D.length);$('s2').textContent=ar(secs.length);
+$('upd').textContent='آخر تحديث للبيانات: '+new Date(j.updated).toLocaleDateString('ar-EG',{year:'numeric',month:'long',day:'numeric',timeZone:'Africa/Cairo'});
+render();
+}).catch(()=>{$('list').innerHTML='<div class="empty">تعذّر تحميل البيانات، أعد تحميل الصفحة</div>'});
+</script>
+</body>
+</html>
